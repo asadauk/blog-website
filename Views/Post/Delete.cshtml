@@ -1,0 +1,17 @@
+﻿@model Post
+@{
+    ViewData["Title"] = "Delete post";
+}
+<h1>do want to delete this post </h1>
+@if (User.IsInRole("Admin"))
+{
+    <form asp-controller="Post" asp-action="DeletePost" asp-route-id="@Model.Id" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger mt-2">delete</button>
+        <button asp-action="Index" asp-controller="Post" class="btn btn-secondary ">concel</button>
+    </form>
+}
+else
+{
+    <h2>you don't have to permission to access</h2>
+}
